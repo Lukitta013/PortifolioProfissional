@@ -154,7 +154,7 @@ export const projects: Project[] = [
       ),
     ],
     stack: ["TypeScript", "Node.js", "TypeORM", "SQL", "Scrum"],
-    repo: "https://github.com/gustasvos/kingfisher-fatec-api",
+    repo: "https://github.com/fatec-api/kingfisher-fatec-api",
     screenshots: placeholders("NeweLog"),
   },
   {
@@ -191,7 +191,7 @@ export const projects: Project[] = [
       t("QA nos testes de fim de sprint.", "QA in end-of-sprint testing."),
     ],
     stack: ["Java", "Spring", "MySQL", "MongoDB", "Scrum"],
-    repo: "https://github.com/Lukitta013/java-the-hutt",
+    repo: "https://github.com/fatec-api/java-the-hutt",
     screenshots: placeholders("Apontamento de Horas"),
   },
   {
