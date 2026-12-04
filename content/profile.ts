@@ -22,7 +22,10 @@ export const profile = {
   email: "lucasinacio8000@gmail.com",
   linkedin: "https://linkedin.com/in/luucasinacioo",
   github: "https://github.com/Lukitta013",
-  cv: "/docs/Curriculo_Lucas_Inacio.pdf",
+  cv: t(
+    "/docs/Curriculo_Lucas_Inacio_PT.pdf",
+    "/docs/Resume_Lucas_Inacio_EN.pdf",
+  ),
   photo: "/images/profile/perfil.webp",
   photoAlt: t(
     "Foto de perfil de Lucas Inácio de Carvalho",

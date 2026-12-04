@@ -40,7 +40,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={profile.cv} download="Curriculo_Lucas_Inacio.pdf">
+              <a href={profile.cv[locale]} download>
                 <Download aria-hidden="true" />
                 {dict.hero.downloadCv}
               </a>
@@ -67,7 +67,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </Button>
           </div>
           <a
-            href={profile.cv}
+            href={profile.cv[locale]}
             target="_blank"
             rel="noopener"
             className="mt-3 inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

@@ -29,7 +29,7 @@ functions/api/     Cloudflare Pages Functions (formulário de contato)
 lib/               utilitários, schema Zod compartilhado, metadados/SEO
 public/
   _headers         cabeçalhos HTTP de segurança (Cloudflare Pages)
-  docs/            Curriculo_Lucas_Inacio.pdf
+  docs/            Curriculo_Lucas_Inacio_PT.pdf, Resume_Lucas_Inacio_EN.pdf
   images/          profile/perfil.webp e projects/<slug>/
 scripts/           geração da imagem Open Graph (public/og.png)
 styles/            globals.css com tokens de tema (claro/escuro)
