@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageIcon, Maximize2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -50,7 +50,7 @@ export function ProjectGallery({
   }, [api]);
 
   return (
-    <div>
+    <div className="min-w-0">
       <Carousel setApi={setApi} aria-label={`${labels.screenshots}: ${title}`}>
         <CarouselContent>
           {screenshots.map((shot, i) => (
@@ -60,36 +60,23 @@ export function ProjectGallery({
             >
               <figure>
                 <div className="relative aspect-[16/10] overflow-hidden rounded-md border bg-muted">
-                  {shot.src ? (
-                    <button
-                      type="button"
-                      onClick={() => setZoomed(shot)}
-                      className="group absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-                      aria-label={`${labels.enlarge}: ${shot.caption[locale]}`}
-                    >
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt[locale]}
-                        fill
-                        sizes="(min-width: 1024px) 560px, 100vw"
-                        className="object-cover object-top"
-                      />
-                      <span className="absolute right-2 bottom-2 rounded-md bg-background/80 p-1.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                        <Maximize2 className="size-4" aria-hidden="true" />
-                      </span>
-                    </button>
-                  ) : (
-                    <div
-                      role="img"
-                      aria-label={shot.alt[locale]}
-                      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_24px] text-muted-foreground"
-                    >
-                      <ImageIcon className="size-6" aria-hidden="true" />
-                      <span className="font-mono text-xs">
-                        {labels.placeholder}
-                      </span>
-                    </div>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setZoomed(shot)}
+                    className="group absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                    aria-label={`${labels.enlarge}: ${shot.caption[locale]}`}
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt[locale]}
+                      fill
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="object-cover object-top"
+                    />
+                    <span className="absolute right-2 bottom-2 rounded-md bg-background/80 p-1.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Maximize2 className="size-4" aria-hidden="true" />
+                    </span>
+                  </button>
                 </div>
                 <figcaption className="mt-2 text-sm text-muted-foreground">
                   {shot.caption[locale]}
@@ -140,7 +127,7 @@ export function ProjectGallery({
         >
           <DialogTitle className="pr-8 text-sm">{title}</DialogTitle>
           <DialogDescription>{zoomed?.caption[locale]}</DialogDescription>
-          {zoomed?.src && (
+          {zoomed && (
             <div className="relative h-[75vh] w-full">
               <Image
                 src={zoomed.src}

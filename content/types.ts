@@ -5,8 +5,8 @@ export type Locale = (typeof locales)[number];
 export type Localized = Record<Locale, string>;
 
 export type Screenshot = {
-  /** Caminho em /public. `null` = placeholder temporário (Etapa 1). */
-  src: string | null;
+  /** Caminho a partir de /public. */
+  src: string;
   alt: Localized;
   caption: Localized;
 };

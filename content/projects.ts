@@ -1,19 +1,14 @@
 import type { Localized, Project, Screenshot } from "./types";
 
-// shortcut: placeholders até a Etapa 2 substituir pelas capturas reais em public/images/projects/<slug>/
-const placeholders = (name: string): Screenshot[] =>
-  (
-    [
-      ["Tela principal", "Main screen"],
-      ["Fluxo de uso", "User flow"],
-      ["Detalhe da funcionalidade", "Feature detail"],
-    ] as const
-  ).map(([pt, en]) => ({
-    src: null,
-    alt: {
-      pt: `Captura de tela de ${name}: ${pt.toLowerCase()} (em breve)`,
-      en: `${name} screenshot: ${en.toLowerCase()} (coming soon)`,
-    },
+/** Capturas em public/images/projects/<slug>/. Cada item: [arquivo, legenda PT, legenda EN]. */
+const shots = (
+  slug: string,
+  name: string,
+  list: [file: string, pt: string, en: string][],
+): Screenshot[] =>
+  list.map(([file, pt, en]) => ({
+    src: `/images/projects/${slug}/${file}`,
+    alt: { pt: `${name}: ${pt}`, en: `${name}: ${en}` },
     caption: { pt, en },
   }));
 
@@ -49,7 +44,22 @@ export const projects: Project[] = [
     ],
     stack: ["C#", ".NET Framework", "Windows Forms", "MySQL", "SQL"],
     repo: "https://github.com/Lukitta013/ProjetoCsharp",
-    screenshots: placeholders("Sistema de Controle de Estoque"),
+    screenshots: shots(
+      "controle-estoque-csharp",
+      "Sistema de Controle de Estoque",
+      [
+        [
+          "01-telas-e-fluxo.webp",
+          "Mapa das 15 telas em Windows Forms e o fluxo a partir do login (diagrama gerado do código-fonte)",
+          "Map of the 15 Windows Forms screens and the flow from login (diagram generated from the source code)",
+        ],
+        [
+          "02-modelo-de-dados.webp",
+          "Modelo de dados MySQL com produtos, clientes e movimentações de entrada e saída",
+          "MySQL data model with products, customers and stock in/out movements",
+        ],
+      ],
+    ),
   },
   {
     slug: "buffast",
@@ -64,13 +74,13 @@ export const projects: Project[] = [
       "At party buffets, guests rely on in-person service to order, which causes waiting and miscommunication with the kitchen.",
     ),
     solution: t(
-      "Sistema de gerenciamento de buffet com pedidos via QR Code nas mesas. Back-end em PHP com Laravel seguindo o padrão MVC, banco relacional e controle do fluxo de status dos pedidos (realizado, em preparo, finalizado).",
-      "Buffet management system with QR Code ordering at the tables. PHP back-end with Laravel following MVC, a relational database and order status flow control (placed, preparing, done).",
+      "Sistema de gerenciamento de buffet com pedidos via QR Code nas mesas. Back-end em PHP com arquitetura MVC própria (roteador, controllers, models e views), banco MySQL, QR Code por mesa e criptografia AES dos dados pessoais, além do controle de status dos pedidos.",
+      "Buffet management system with QR Code ordering at the tables. PHP back-end with a custom MVC architecture (router, controllers, models and views), a MySQL database, per-table QR Codes and AES encryption of personal data, plus order status control.",
     ),
     role: [
       t(
-        "Desenvolvimento back-end com PHP e Laravel: regras de negócio no padrão MVC.",
-        "Back-end development with PHP and Laravel: business rules following MVC.",
+        "Desenvolvimento back-end em PHP: regras de negócio no padrão MVC.",
+        "PHP back-end development: business rules following MVC.",
       ),
       t(
         "Modelagem do banco de dados relacional.",
@@ -81,9 +91,35 @@ export const projects: Project[] = [
         "Order flow status control logic.",
       ),
     ],
-    stack: ["PHP", "Laravel", "SQL"],
+    stack: ["PHP", "MySQL", "SQL", "Composer"],
     repo: "https://github.com/Lukitta013/Buffast",
-    screenshots: placeholders("Buffast"),
+    screenshots: shots("buffast", "Buffast", [
+      [
+        "01-landing.webp",
+        "Página inicial para os buffets",
+        "Landing page for buffets",
+      ],
+      [
+        "02-pedidos.webp",
+        "Painel de pedidos por mesa, com status pendente/entregue",
+        "Order dashboard per table, with pending/delivered status",
+      ],
+      [
+        "03-produtos.webp",
+        "Cadastro de produtos com limite por pedido",
+        "Product catalog with per-order limits",
+      ],
+      [
+        "04-mesas-qrcode.webp",
+        "Mesas com QR Code gerado para download",
+        "Tables with downloadable QR Codes",
+      ],
+      [
+        "05-cardapio-mesa-mobile.webp",
+        "Cardápio que o convidado abre pelo QR Code no celular",
+        "Menu guests open on their phone via QR Code",
+      ],
+    ]),
   },
   {
     slug: "comercio-exterior-sp",
@@ -104,8 +140,8 @@ export const projects: Project[] = [
       "MDIC open data on exports and imports of São Paulo cities is large and hard to interpret without processing.",
     ),
     solution: t(
-      "Plataforma web que coleta, trata e visualiza os dados de comércio exterior por município, com gráficos interativos gerados com Pandas e Plotly e persistência em MySQL.",
-      "Web platform that collects, cleans and visualizes foreign trade data by city, with interactive charts built with Pandas and Plotly and MySQL persistence.",
+      "Plataforma web KayTrack em Flask que trata os dados do MDIC (2013–2023) com Pandas e exibe gráficos interativos com Plotly e rankings por município, com persistência em MySQL.",
+      "KayTrack, a Flask web platform that processes MDIC data (2013–2023) with Pandas and shows interactive Plotly charts and per-city rankings, backed by MySQL.",
     ),
     role: [
       t(
@@ -117,9 +153,30 @@ export const projects: Project[] = [
         "Python back-end development and public data processing.",
       ),
     ],
-    stack: ["Python", "Pandas", "Plotly", "MySQL", "Scrum"],
+    stack: ["Python", "Flask", "Pandas", "Plotly", "MySQL", "Scrum"],
     repo: "https://github.com/Lukitta013/DSM---Projeto-de-API-1-Semestre",
-    screenshots: placeholders("Análise do Comércio Exterior Paulista"),
+    screenshots: shots("comercio-exterior-sp", "KayTrack", [
+      [
+        "01-inicio.webp",
+        "Página inicial da plataforma KayTrack",
+        "KayTrack platform home page",
+      ],
+      [
+        "02-graficos-produtos.webp",
+        "Evolução do valor FOB dos 5 principais produtos exportados (Plotly)",
+        "FOB value trend of the top 5 exported products (Plotly)",
+      ],
+      [
+        "03-graficos-pandemia-municipios.webp",
+        "Impacto da pandemia e comparativo de valor FOB e peso por município",
+        "Pandemic impact and FOB value vs. weight by city",
+      ],
+      [
+        "04-ranking-municipio.webp",
+        "Rankings de São José dos Campos com dados reais do MDIC",
+        "São José dos Campos rankings with real MDIC data",
+      ],
+    ]),
   },
   {
     slug: "newelog",
@@ -140,8 +197,8 @@ export const projects: Project[] = [
       "Administrative, sales, finance and operations processes scattered across Microsoft Lists, Google Forms and spreadsheets, causing rework and inconsistent data.",
     ),
     solution: t(
-      "CRM que centraliza os processos de todas as áreas em um único sistema padronizado, com back-end em TypeScript e Node.js e persistência relacional via TypeORM.",
-      "CRM that brings every area's processes into a single standardized system, with a TypeScript/Node.js back-end and relational persistence through TypeORM.",
+      "CRM com perfis de acesso (admin, comercial e operacional): funil de vendas, carteira de clientes, cotações de frete, agenda de eventos e checklists da frota. API em Node.js com Express e TypeORM sobre MySQL, autenticação JWT e front-end em React.",
+      "CRM with access profiles (admin, sales and operations): sales funnel, customer portfolio, freight quotes, event calendar and fleet checklists. Node.js API with Express and TypeORM on MySQL, JWT authentication and a React front-end.",
     ),
     role: [
       t(
@@ -153,9 +210,38 @@ export const projects: Project[] = [
         "Took part in Scrum ceremonies and incremental deliveries.",
       ),
     ],
-    stack: ["TypeScript", "Node.js", "TypeORM", "SQL", "Scrum"],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "TypeORM",
+      "MySQL",
+      "React",
+      "Scrum",
+    ],
     repo: "https://github.com/fatec-api/kingfisher-fatec-api",
-    screenshots: placeholders("NeweLog"),
+    screenshots: shots("newelog", "NeweLog", [
+      [
+        "01-login.webp",
+        "Login por CPF com perfis de acesso",
+        "CPF login with access profiles",
+      ],
+      [
+        "02-funil-de-vendas.webp",
+        "Funil de vendas com os clientes por etapa",
+        "Sales funnel with customers by stage",
+      ],
+      [
+        "03-carteira-de-clientes.webp",
+        "Carteira de clientes do comercial",
+        "Sales team customer portfolio",
+      ],
+      [
+        "04-calculo-de-cotacao.webp",
+        "Cálculo de cotação de frete com a fórmula do cliente",
+        "Freight quote calculator with the client's formula",
+      ],
+    ]),
   },
   {
     slug: "apontamento-de-horas",
@@ -176,8 +262,8 @@ export const projects: Project[] = [
       "Without a central record of hours worked per project, the company had no cost visibility or reliable basis for billing.",
     ),
     solution: t(
-      "Plataforma que coleta e exibe as horas de cada colaborador por projeto, com visão de todos os projetos e do andamento para o perfil Gestor. Back-end em Java 21 com Spring, integrado a MySQL e MongoDB.",
-      "Platform that collects and shows each employee's hours per project, with a portfolio and progress view for the Manager role. Java 21 + Spring back-end integrated with MySQL and MongoDB.",
+      "Plataforma para a GSW Software em microsserviços Java 21 com Spring (gateway, gestão, apontamento e auditoria), MySQL e MongoDB, autenticação com Keycloak e front-end em React. O gestor acompanha horas, custo real e saldo de cada projeto e aprova os apontamentos.",
+      "Platform for GSW Software built as Java 21 + Spring microservices (gateway, management, time entry and audit), MySQL and MongoDB, Keycloak authentication and a React front-end. Managers track hours, actual cost and balance per project and approve time entries.",
     ),
     role: [
       t(
@@ -190,9 +276,30 @@ export const projects: Project[] = [
       ),
       t("QA nos testes de fim de sprint.", "QA in end-of-sprint testing."),
     ],
-    stack: ["Java", "Spring", "MySQL", "MongoDB", "Scrum"],
+    stack: ["Java", "Spring", "MySQL", "MongoDB", "Keycloak", "React", "Scrum"],
     repo: "https://github.com/fatec-api/java-the-hutt",
-    screenshots: placeholders("Apontamento de Horas"),
+    screenshots: shots("apontamento-de-horas", "Apontamento de Horas", [
+      [
+        "01-projetos-visao-financeira.webp",
+        "Projetos do gestor com gasto e orçamento",
+        "Manager's projects with spend and budget",
+      ],
+      [
+        "02-detalhe-do-projeto.webp",
+        "Detalhe do projeto com profissionais alocados",
+        "Project detail with allocated professionals",
+      ],
+      [
+        "03-saldo-do-projeto.webp",
+        "Visão financeira: orçamento, custo real e saldo",
+        "Financial view: budget, actual cost and balance",
+      ],
+      [
+        "04-aprovacao-de-apontamentos.webp",
+        "Aprovação dos apontamentos de horas pelo gestor",
+        "Manager approval of time entries",
+      ],
+    ]),
   },
   {
     slug: "pulso-urbano",
@@ -236,7 +343,33 @@ export const projects: Project[] = [
       "Scrum",
     ],
     repo: "https://github.com/ELEMENTARES-DSM/API-4SEMESTRE",
-    screenshots: placeholders("Pulso Urbano"),
+    screenshots: shots("pulso-urbano", "Pulso Urbano", [
+      [
+        "01-visao-geral.webp",
+        "Visão geral das estações monitoradas",
+        "Overview of monitored stations",
+      ],
+      [
+        "02-dashboard-qualidade-do-ar.webp",
+        "Dashboard de qualidade do ar com IQAr e série temporal",
+        "Air quality dashboard with index and time series",
+      ],
+      [
+        "03-inventario-de-estacoes.webp",
+        "Inventário de estações com status e bateria",
+        "Station inventory with status and battery",
+      ],
+      [
+        "04-grandezas-e-sensores.webp",
+        "Cadastro de grandezas medidas pelos sensores",
+        "Measured quantities configured for the sensors",
+      ],
+      [
+        "05-alarmes.webp",
+        "Alarmes disparados por regra e severidade",
+        "Alarms triggered by rule and severity",
+      ],
+    ]),
   },
   {
     slug: "ordena-app",
@@ -272,6 +405,17 @@ export const projects: Project[] = [
       "Android",
     ],
     repo: "https://github.com/Lukitta013/ordena-app",
-    screenshots: placeholders("Ordena"),
+    screenshots: shots("ordena-app", "Ordena", [
+      [
+        "01-tarefas-matriz-e-detalhe.webp",
+        "Tarefas na matriz de Eisenhower, detalhe com subtarefas e projetos",
+        "Tasks in the Eisenhower matrix, detail with subtasks and projects",
+      ],
+      [
+        "02-agenda-produtividade-e-ajustes.webp",
+        "Agenda, painel de produtividade e ajustes de tema",
+        "Calendar, productivity dashboard and theme settings",
+      ],
+    ]),
   },
 ];
