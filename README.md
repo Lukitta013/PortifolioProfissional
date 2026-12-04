@@ -2,7 +2,7 @@
 
 Portfólio estático e bilíngue (PT-BR / EN) com linha do tempo de projetos, construído com **Next.js (App Router, export estático)**, **Tailwind CSS v4** e **shadcn/ui**, pronto para deploy na **Cloudflare Pages**.
 
-> Status: **Etapa 1** concluída (layout, conteúdo, tema, idiomas, segurança). Na Etapa 2 os carrosséis recebem as capturas reais de cada projeto.
+Os 7 projetos da linha do tempo têm capturas reais em `public/images/projects/<slug>/` (WebP 1440x900, proporção 16:10).
 
 ## Stack
 
@@ -48,6 +48,22 @@ npm run build      # gera out/
 npm run preview    # serve out/ com Functions e _headers (wrangler pages dev)
 npm run og         # regenera public/og.png
 ```
+
+## Capturas dos projetos
+
+As telas foram geradas com Playwright (headless) rodando cada projeto localmente, fora deste repositório. Nenhum código dos projetos é versionado aqui.
+
+| Projeto | Como foi capturado | Prints |
+| --- | --- | --- |
+| Sistema de Controle de Estoque (C#) | Windows Forms não roda em Linux: diagramas de telas e do modelo de dados gerados a partir do código e do script SQL | 2 |
+| Buffast | Rodou com PHP + MariaDB e dados de exemplo; CDNs servidos localmente | 5 |
+| Comércio Exterior Paulista (KayTrack) | Rodou com Flask + MariaDB usando o dump real do repositório | 4 |
+| NeweLog | Rodou completo (API Node/TypeORM + React) com MariaDB e dados de exemplo | 4 |
+| Apontamento de Horas | Front-end React com Keycloak e API simulados (dados fictícios) | 4 |
+| Pulso Urbano | Front-end React com o modo mock do próprio projeto | 5 |
+| Ordena | App rodando no navegador em viewport mobile (390x844) | 2 |
+
+Para trocar uma captura, substitua o arquivo `.webp` e ajuste a legenda em `content/projects.ts`.
 
 ## Segurança
 
